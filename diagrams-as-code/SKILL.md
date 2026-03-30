@@ -54,7 +54,7 @@ If the user has already specified a framework (e.g., "make me a C4 diagram in Pl
 
 | Diagram Type | Options | How to decide |
 |---|---|---|
-| Sequence diagrams | All three | **Mermaid**: simplest syntax, renders in GitHub/markdown. **PlantUML**: richest features (coloring, grouping, lifeline control). **Structurizr**: only if it's a dynamic view within a C4 model |
+| Sequence diagrams | Mermaid or PlantUML | **Mermaid**: simplest syntax, renders in GitHub/markdown. **PlantUML**: richest features (coloring, grouping, lifeline control). |
 | Flowcharts | Mermaid or PlantUML | **Mermaid**: cleaner syntax, more node shapes, subgraph support. **PlantUML**: better for UML-strict activity diagrams |
 | Timeline | Mermaid or PlantUML | **Mermaid**: simple chronological timelines with sections. **PlantUML**: signal-level timing with state transitions |
 
