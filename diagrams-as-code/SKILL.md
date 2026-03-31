@@ -52,21 +52,25 @@ If the user has already specified a framework (e.g., "make me a C4 diagram in Pl
 
 ### When multiple frameworks work (non-C4)
 
-| Diagram Type | Options | How to decide |
+When a diagram type below applies and the user hasn't specified a framework, **always ask them to choose before writing any code**. Use the `AskUserQuestion` tool to present the options. The table below is the information to share with the user — it's not a decision guide for you to pick from.
+
+| Diagram Type | Available Frameworks | Trade-offs |
 |---|---|---|
-| Sequence diagrams | Mermaid or PlantUML | **Mermaid**: simplest syntax, renders in GitHub/markdown. **PlantUML**: richest features (coloring, grouping, lifeline control). |
+| Sequence diagrams | Mermaid or PlantUML | **Mermaid**: simple syntax, renders natively in GitHub/markdown. **PlantUML**: richer features — coloring, participant grouping, lifeline control |
 | Flowcharts | Mermaid or PlantUML | **Mermaid**: cleaner syntax, more node shapes, subgraph support. **PlantUML**: better for UML-strict activity diagrams |
 | Timeline | Mermaid or PlantUML | **Mermaid**: simple chronological timelines with sections. **PlantUML**: signal-level timing with state transitions |
 
-When multiple frameworks could work, present the options with brief pros/cons and let the user choose. If the user has already specified a framework, use it.
+If the user has already specified a framework (e.g., "make me a sequence diagram in PlantUML"), skip the question and use what they asked for.
 
-### Context clues for framework selection
+### Context clues that can inform — but not replace — asking
 
-- User's project already uses `.puml` files → PlantUML
-- Diagram will be embedded in GitHub markdown or rendered in a markdown viewer → Mermaid
-- User mentions "C4 model", "workspace", or wants multiple architectural views from one model → Structurizr
-- User wants maximum portability and simplicity → Mermaid
-- User needs fine-grained UML control (stereotypes, notes, skinparams) → PlantUML
+The following signals can help you narrow down which options are worth highlighting, but they don't mean you should skip asking:
+
+- User's project already uses `.puml` files → lean toward suggesting PlantUML
+- User mentions "C4 model", "workspace", or wants multiple architectural views from one model → Structurizr is likely the right fit (use the C4 section above)
+- User needs fine-grained UML control (stereotypes, notes, skinparams) → worth flagging PlantUML's strengths
+
+These are context clues, not defaults. Even if the context suggests one framework, still ask — the user may have a different preference or constraint you're not aware of.
 
 ## Reading the Reference Files
 
